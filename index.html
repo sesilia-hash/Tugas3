@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Rapi</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #80eaff, #6ba8ff);
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      width: 350px;
+      border-radius: 20px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 15px;
+      box-sizing: border-box;
+    }
+
+    #result {
+      width: 100%;
+      height: 70px;
+      font-size: 32px;
+      font-weight: bold;
+      text-align: right;
+      padding: 15px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      background: #f4f4f4;
+      box-sizing: border-box;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .buttons input {
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: #b2f5ff;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    .buttons input:hover {
+      background: #9ae3f7;
+      transform: translateY(-2px);
+    }
+
+    .buttons input:active {
+      transform: scale(0.95);
+    }
+
+    .buttons input[value="c"] {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .buttons input[value="c"]:hover {
+      background: #ff4b4b;
+    }
+
+    .buttons input[value="0"] {
+      grid-column: span 2;
+    }
+
+    .buttons input[value="="] {
+      grid-row: span 2;
+      background: #4dafff;
+      color: white;
+    }
+
+    .buttons input[value="="]:hover {
+      background: #1f91ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="result" readonly>
+    <div class="buttons">
+      <input type="button" value="c">
+      <input type="button" value="/">
+      <input type="button" value="*">
+      <input type="button" value="-">
+
+      <input type="button" value="7">
+      <input type="button" value="8">
+      <input type="button" value="9">
+      <input type="button" value="+">
+
+      <input type="button" value="4">
+      <input type="button" value="5">
+      <input type="button" value="6">
+      <input type="button" value="=">
+
+      <input type="button" value="1">
+      <input type="button" value="2">
+      <input type="button" value="3">
+
+      <input type="button" value="0">
+      <input type="button" value=".">
+    </div>
+  </div>
+
+  <script>
+    const result = document.getElementById("result");
+    const buttons = document.querySelectorAll(".buttons input");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.value === "=") {
+          try {
+            result.value = eval(result.value);
+          } catch {
+            result.value = "Error";
+          }
+        } else if (button.value === "c") {
+          result.value = "";
+        } else {
+          result.value += button.value;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
